@@ -2,17 +2,31 @@ import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'dart:html' as html;
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
+  void _launchURL(String url) {
+    html.window.open(url, '_blank');
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFF0A192F),
       body: ScreenTypeLayout.builder(
         mobile: (context) => _buildMobileLayout(context),
         desktop: (context) => _buildDesktopLayout(context),
       ),
+    );
+  }
+
+  Widget _buildSocialButton(IconData icon, String url, Color color) {
+    return IconButton(
+      icon: Icon(icon, color: color),
+      onPressed: () => _launchURL(url),
+      hoverColor: Colors.transparent,
     );
   }
 
@@ -22,29 +36,87 @@ class HomePage extends StatelessWidget {
         padding: const EdgeInsets.all(20.0),
         child: Column(
           children: [
-            const CircleAvatar(
-              radius: 60,
-              backgroundImage: AssetImage('assets/profile.png'),
+            const SizedBox(height: 40),
+            Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.blue.withOpacity(0.3),
+                    blurRadius: 20,
+                    spreadRadius: 5,
+                  ),
+                ],
+              ),
+              child: const CircleAvatar(
+                radius: 80,
+                backgroundImage: AssetImage('assets/profile.png'),
+              ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 30),
             Text(
               'Raja Taimoor Hussain',
-              style: GoogleFonts.poppins(fontSize: 24, fontWeight: FontWeight.bold),
+              style: GoogleFonts.poppins(
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 15),
             DefaultTextStyle(
               style: const TextStyle(
-                fontSize: 16,
-                color: Colors.grey,
+                fontSize: 18,
+                color: Color(0xFF64FFDA),
+                fontWeight: FontWeight.w500,
               ),
               child: AnimatedTextKit(
                 repeatForever: true,
                 animatedTexts: [
                   TyperAnimatedText('Flutter Developer'),
                   TyperAnimatedText('BS in Information Technology'),
-                  TyperAnimatedText('Tech Enthusiast | Freelancer'),
+                  TyperAnimatedText('Desktop Apps | Mobile Apps'),
                 ],
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              'Passionate about creating beautiful and functional cross platform applications. '
+              'Always eager to learn and explore new technologies.\n'
+              'Let\'s build something amazing together!',
+              style: GoogleFonts.poppins(
+                fontSize: 16,
+                color: Colors.grey[400],
+                height: 1.5,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 30),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildSocialButton(Icons.code, 'https://github.com/RajaTaimoor313', Colors.white),
+                _buildSocialButton(Icons.business, 'https://www.linkedin.com/in/raja-taimoor-hussain-003b92363', Colors.blue),
+                _buildSocialButton(Icons.email, 'https://mail.google.com/mail/?view=cm&fs=1&to=taimoor.callous@gmail.com&su=Hello%20from%20Portfolio', Colors.red),
+              ],
+            ),
+            const SizedBox(height: 30),
+            ElevatedButton(
+              onPressed: () => _launchURL('https://github.com/RajaTaimoor313'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF64FFDA),
+                foregroundColor: const Color(0xFF0A192F),
+                padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30),
+                ),
+              ),
+              child: Text(
+                'View My Work',
+                style: GoogleFonts.poppins(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],
@@ -54,48 +126,110 @@ class HomePage extends StatelessWidget {
   }
 
   Widget _buildDesktopLayout(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 80, vertical: 40),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          // Profile Picture
-          const CircleAvatar(
-            radius: 100,
-            backgroundImage: AssetImage('assets/profile.png'),
-          ),
-          const SizedBox(width: 60),
-          // Text Content
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                'Hi, I am',
-                style: GoogleFonts.poppins(fontSize: 28),
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 100, vertical: 40),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.blue.withOpacity(0.3),
+                    blurRadius: 30,
+                    spreadRadius: 10,
+                  ),
+                ],
               ),
-              Text(
-                'Raja Taimoor Hussain',
-                style: GoogleFonts.poppins(fontSize: 40, fontWeight: FontWeight.bold),
+              child: const CircleAvatar(
+                radius: 120,
+                backgroundImage: AssetImage('assets/profile.png'),
               ),
-              const SizedBox(height: 10),
-              DefaultTextStyle(
-                style: const TextStyle(
-                  fontSize: 22,
-                  color: Colors.grey,
-                ),
-                child: AnimatedTextKit(
-                  repeatForever: true,
-                  animatedTexts: [
-                    TyperAnimatedText('Flutter Developer'),
-                    TyperAnimatedText('BS in Information Technology'),
-                    TyperAnimatedText('Tech Enthusiast | Freelancer'),
-                  ],
-                ),
+            ),
+            const SizedBox(width: 80),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 20),
+                  Text(
+                    'Hi, I am',
+                    style: GoogleFonts.poppins(
+                      fontSize: 32,
+                      color: const Color(0xFF64FFDA),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    'Raja Taimoor Hussain',
+                    style: GoogleFonts.poppins(
+                      fontSize: 48,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 15),
+                  DefaultTextStyle(
+                    style: const TextStyle(
+                      fontSize: 26,
+                      color: Color(0xFF64FFDA),
+                      fontWeight: FontWeight.w500,
+                    ),
+                    child: AnimatedTextKit(
+                      repeatForever: true,
+                      animatedTexts: [
+                        TyperAnimatedText('BS in Information Technology'),
+                        TyperAnimatedText('Flutter Developer'),
+                        TyperAnimatedText('Desktop Apps | Mobile Apps'),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 25),
+                  Text(
+                    'Passionate about creating beautiful and functional cross platform applications. '
+                    'Always eager to learn and explore new technologies. \n'
+                    'Let\'s build something amazing together!',
+                    style: GoogleFonts.poppins(
+                      fontSize: 18,
+                      color: Colors.grey[400],
+                      height: 1.6,
+                    ),
+                  ),
+                  const SizedBox(height: 40),
+                  Row(
+                    children: [
+                      _buildSocialButton(Icons.code, 'https://github.com/RajaTaimoor313', Colors.white),
+                      _buildSocialButton(Icons.business, 'https://www.linkedin.com/in/raja-taimoor-hussain-003b92363', Colors.blue),
+                      _buildSocialButton(Icons.email, 'https://mail.google.com/mail/?view=cm&fs=1&to=taimoor.callous@gmail.com&su=Hello%20from%20Portfolio', Colors.red),
+                    ],
+                  ),
+                  const SizedBox(height: 40),
+                  ElevatedButton(
+                    onPressed: () => _launchURL('https://github.com/RajaTaimoor313'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF64FFDA),
+                      foregroundColor: const Color(0xFF0A192F),
+                      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                    ),
+                    child: Text(
+                      'View My Work',
+                      style: GoogleFonts.poppins(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 40),
+                ],
               ),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }
