@@ -73,17 +73,16 @@ class HomePage extends StatelessWidget {
               child: AnimatedTextKit(
                 repeatForever: true,
                 animatedTexts: [
-                  TyperAnimatedText('Flutter Developer'),
                   TyperAnimatedText('BS in Information Technology'),
-                  TyperAnimatedText('Desktop Apps | Mobile Apps'),
+                  TyperAnimatedText('Cross-Platform App Development'),
+                  TyperAnimatedText('Software for Mobile & Desktop'),
                 ],
               ),
             ),
             const SizedBox(height: 20),
             Text(
               'Passionate about creating beautiful and functional cross platform applications. '
-              'Always eager to learn and explore new technologies.\n'
-              'Let\'s build something amazing together!',
+              'Always eager to learn and explore new technologies.\n',
               style: GoogleFonts.poppins(
                 fontSize: 16,
                 color: Colors.grey[400],
@@ -95,9 +94,56 @@ class HomePage extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _buildSocialButton(Icons.code, 'https://github.com/RajaTaimoor313', Colors.white),
-                _buildSocialButton(Icons.business, 'https://www.linkedin.com/in/raja-taimoor-hussain-003b92363', Colors.blue),
-                _buildSocialButton(Icons.email, 'https://mail.google.com/mail/?view=cm&fs=1&to=taimoor.callous@gmail.com&su=Hello%20from%20Portfolio', Colors.red),
+                Column(
+                  children: [
+                    _buildSocialButton(
+                      Icons.code,
+                      'https://github.com/RajaTaimoor313',
+                      Colors.white,
+                    ),
+                    Text(
+                      'GitHub',
+                      style: GoogleFonts.poppins(
+                        color: Colors.white,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(width: 20),
+                Column(
+                  children: [
+                    _buildSocialButton(
+                      Icons.business,
+                      'https://www.linkedin.com/in/raja-taimoor-hussain-003b92363',
+                      Colors.blue,
+                    ),
+                    Text(
+                      'LinkedIn',
+                      style: GoogleFonts.poppins(
+                        color: Colors.white,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(width: 20),
+                Column(
+                  children: [
+                    _buildSocialButton(
+                      Icons.email,
+                      'https://mail.google.com/mail/?view=cm&fs=1&to=taimoor.callous@gmail.com&su=Let%27s%20Create%20Something%20Amazing%20Together',
+                      Colors.red,
+                    ),
+                    Text(
+                      'Email',
+                      style: GoogleFonts.poppins(
+                        color: Colors.white,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
             const SizedBox(height: 30),
@@ -106,13 +152,16 @@ class HomePage extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF64FFDA),
                 foregroundColor: const Color(0xFF0A192F),
-                padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 30,
+                  vertical: 15,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(30),
                 ),
               ),
               child: Text(
-                'View My Work',
+                'Explore',
                 style: GoogleFonts.poppins(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
@@ -181,16 +230,15 @@ class HomePage extends StatelessWidget {
                       repeatForever: true,
                       animatedTexts: [
                         TyperAnimatedText('BS in Information Technology'),
-                        TyperAnimatedText('Flutter Developer'),
-                        TyperAnimatedText('Desktop Apps | Mobile Apps'),
+                        TyperAnimatedText('Cross-Platform App Development'),
+                        TyperAnimatedText('Software for Mobile & Desktop'),
                       ],
                     ),
                   ),
                   const SizedBox(height: 25),
                   Text(
                     'Passionate about creating beautiful and functional cross platform applications. '
-                    'Always eager to learn and explore new technologies. \n'
-                    'Let\'s build something amazing together!',
+                    'Always eager to learn and explore new technologies. \n',
                     style: GoogleFonts.poppins(
                       fontSize: 18,
                       color: Colors.grey[400],
@@ -200,24 +248,75 @@ class HomePage extends StatelessWidget {
                   const SizedBox(height: 40),
                   Row(
                     children: [
-                      _buildSocialButton(Icons.code, 'https://github.com/RajaTaimoor313', Colors.white),
-                      _buildSocialButton(Icons.business, 'https://www.linkedin.com/in/raja-taimoor-hussain-003b92363', Colors.blue),
-                      _buildSocialButton(Icons.email, 'https://mail.google.com/mail/?view=cm&fs=1&to=taimoor.callous@gmail.com&su=Hello%20from%20Portfolio', Colors.red),
+                      Column(
+                        children: [
+                          _buildSocialButton(
+                            Icons.code,
+                            'https://github.com/RajaTaimoor313',
+                            Colors.white,
+                          ),
+                          Text(
+                            'GitHub',
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(width: 20),
+                      Column(
+                        children: [
+                          _buildSocialButton(
+                            Icons.business,
+                            'https://www.linkedin.com/in/raja-taimoor-hussain-003b92363',
+                            Colors.blue,
+                          ),
+                          Text(
+                            'LinkedIn',
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(width: 20),
+                      Column(
+                        children: [
+                          _buildSocialButton(
+                            Icons.email,
+                            'https://mail.google.com/mail/?view=cm&fs=1&to=taimoor.callous@gmail.com&su=Let%27s%20Create%20Something%20Amazing%20Together',
+                            Colors.red,
+                          ),
+                          Text(
+                            'Email',
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
                     ],
                   ),
                   const SizedBox(height: 40),
                   ElevatedButton(
-                    onPressed: () => _launchURL('https://github.com/RajaTaimoor313'),
+                    onPressed: () =>
+                        _launchURL('https://github.com/RajaTaimoor313'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF64FFDA),
                       foregroundColor: const Color(0xFF0A192F),
-                      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 40,
+                        vertical: 20,
+                      ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(30),
                       ),
                     ),
                     child: Text(
-                      'View My Work',
+                      'Explore',
                       style: GoogleFonts.poppins(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
