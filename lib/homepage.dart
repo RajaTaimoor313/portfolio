@@ -24,7 +24,7 @@ class HomePage extends StatelessWidget {
           children: [
             const CircleAvatar(
               radius: 60,
-              backgroundImage: AssetImage('assets/profile.jpg'),
+              backgroundImage: AssetImage('assets/profile.png'),
             ),
             const SizedBox(height: 20),
             Text(
@@ -62,7 +62,7 @@ class HomePage extends StatelessWidget {
           // Profile Picture
           const CircleAvatar(
             radius: 100,
-            backgroundImage: AssetImage('assets/profile.jpg'),
+            backgroundImage: AssetImage('assets/profile.png'),
           ),
           const SizedBox(width: 60),
           // Text Content
