@@ -3,6 +3,7 @@ import 'package:responsive_builder/responsive_builder.dart';
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'dart:html' as html;
+import 'explore.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -81,8 +82,10 @@ class HomePage extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              'Passionate about creating beautiful and functional cross platform applications. '
-              'Always eager to learn and explore new technologies.\n',
+              'Passionate about creating beautiful and functional mobile applications. '
+              'Always eager to learn and explore new technologies. '
+              'Specializing in Flutter development with a keen eye for UI/UX design. '
+              'Let\'s transform your ideas into reality!',
               style: GoogleFonts.poppins(
                 fontSize: 16,
                 color: Colors.grey[400],
@@ -148,7 +151,12 @@ class HomePage extends StatelessWidget {
             ),
             const SizedBox(height: 30),
             ElevatedButton(
-              onPressed: () => _launchURL('https://github.com/RajaTaimoor313'),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const Explore()),
+                );
+              },
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF64FFDA),
                 foregroundColor: const Color(0xFF0A192F),
@@ -237,8 +245,10 @@ class HomePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 25),
                   Text(
-                    'Passionate about creating beautiful and functional cross platform applications. '
-                    'Always eager to learn and explore new technologies. \n',
+                    'Passionate about creating beautiful and functional mobile applications. '
+                    'Always eager to learn and explore new technologies. '
+                    'Specializing in Flutter development with a keen eye for UI/UX design. '
+                    'Let\'s transform your ideas into reality!',
                     style: GoogleFonts.poppins(
                       fontSize: 18,
                       color: Colors.grey[400],
@@ -302,8 +312,14 @@ class HomePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 40),
                   ElevatedButton(
-                    onPressed: () =>
-                        _launchURL('https://github.com/RajaTaimoor313'),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const Explore(),
+                        ),
+                      );
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF64FFDA),
                       foregroundColor: const Color(0xFF0A192F),

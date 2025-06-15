@@ -1,0 +1,309 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:portfolio/homepage.dart';
+import 'package:responsive_builder/responsive_builder.dart';
+import 'categories/projects.dart';
+import 'categories/skills.dart';
+import 'categories/education.dart';
+import 'categories/experience.dart';
+import 'categories/cv.dart';
+import 'categories/contact.dart';
+
+class Explore extends StatefulWidget {
+  const Explore({super.key});
+
+  @override
+  State<Explore> createState() => _ExploreState();
+}
+
+class _ExploreState extends State<Explore> {
+  int _selectedIndex = -1;
+
+  final List<Map<String, dynamic>> _categories = [
+    {'title': 'Projects', 'icon': Icons.work, 'widget': const Projects()},
+    {'title': 'Skills', 'icon': Icons.code, 'widget': const Skills()},
+    {'title': 'Education', 'icon': Icons.school, 'widget': const Education()},
+    {
+      'title': 'Experience',
+      'icon': Icons.business_center,
+      'widget': const Experience(),
+    },
+    {'title': 'CV', 'icon': Icons.description, 'widget': const CV()},
+    {'title': 'Contact', 'icon': Icons.contact_mail, 'widget': const Contact()},
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF0A192F),
+      body: ScreenTypeLayout.builder(
+        mobile: (context) => _buildMobileLayout(context),
+        desktop: (context) => _buildDesktopLayout(context),
+      ),
+    );
+  }
+
+  Widget _buildMobileLayout(BuildContext context) {
+    return Column(
+      children: [
+        // Mobile App Bar
+        Container(
+          padding: const EdgeInsets.all(20),
+          color: const Color(0xFF112240),
+          child: Row(
+            children: [
+              IconButton(
+                icon: Icon(Icons.arrow_back, color: Colors.white),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => HomePage()),
+                  );
+                },
+              ),
+              const Spacer(),
+              Text(
+                'Explore',
+                style: GoogleFonts.poppins(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              const Spacer(),
+              IconButton(
+                icon: const Icon(Icons.menu, color: Colors.white),
+                onPressed: () {
+                  showModalBottomSheet(
+                    context: context,
+                    backgroundColor: const Color(0xFF112240),
+                    builder: (context) => _buildMobileNavigation(),
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+        // Content Area
+        Expanded(
+          child: _selectedIndex == -1
+              ? _buildWelcomeScreen()
+              : _categories[_selectedIndex]['widget'],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMobileNavigation() {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 20),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i < _categories.length; i++)
+            ListTile(
+              leading: Icon(
+                _categories[i]['icon'],
+                color: _selectedIndex == i
+                    ? const Color(0xFF64FFDA)
+                    : Colors.white,
+              ),
+              title: Text(
+                _categories[i]['title'],
+                style: GoogleFonts.poppins(
+                  color: _selectedIndex == i
+                      ? const Color(0xFF64FFDA)
+                      : Colors.white,
+                  fontWeight: _selectedIndex == i
+                      ? FontWeight.w600
+                      : FontWeight.normal,
+                ),
+              ),
+              onTap: () {
+                setState(() {
+                  _selectedIndex = i;
+                });
+                Navigator.pop(context);
+              },
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDesktopLayout(BuildContext context) {
+    return Row(
+      children: [
+        // Navigation Sidebar
+        Container(
+          width: 250,
+          decoration: BoxDecoration(
+            color: const Color(0xFF112240),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.2), 
+                blurRadius: 10,
+                spreadRadius: 2,
+              ),
+            ],
+          ),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Row(
+                  children: [
+                    IconButton(
+                      icon: Icon(Icons.arrow_back, color: Colors.white),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => HomePage()),
+                        );
+                      },
+                    ),
+                    SizedBox(width: 20),
+                    Text(
+                      'Explore',
+                      style: GoogleFonts.poppins(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Divider(color: Color(0xFF64FFDA)),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: _categories.length,
+                  itemBuilder: (context, index) {
+                    return _buildNavItem(index);
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+        // Content Area
+        Expanded(
+          child: _selectedIndex == -1
+              ? _buildWelcomeScreen()
+              : _categories[_selectedIndex]['widget'],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildNavItem(int index) {
+    final isSelected = _selectedIndex == index;
+    return ListTile(
+      leading: Icon(
+        _categories[index]['icon'],
+        color: isSelected ? const Color(0xFF64FFDA) : Colors.white,
+      ),
+      title: Text(
+        _categories[index]['title'],
+        style: GoogleFonts.poppins(
+          color: isSelected ? const Color(0xFF64FFDA) : Colors.white,
+          fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+        ),
+      ),
+      selected: isSelected,
+      onTap: () {
+        setState(() {
+          _selectedIndex = index;
+        });
+      },
+    );
+  }
+
+  Widget _buildWelcomeScreen() {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.explore, size: 60, color: const Color(0xFF64FFDA)),
+            const SizedBox(height: 15),
+            Text(
+              'Welcome to My Portfolio',
+              style: GoogleFonts.poppins(
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 20),
+            ScreenTypeLayout.builder(
+              mobile: (context) => _buildCategoryGrid(context, 1),
+              tablet: (context) => _buildCategoryGrid(context, 2),
+              desktop: (context) => _buildCategoryGrid(context, 3),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCategoryGrid(BuildContext context, int crossAxisCount) {
+    return Wrap(
+      spacing: 20,
+      runSpacing: 20,
+      alignment: WrapAlignment.center,
+      children: _categories.asMap().entries.map((entry) {
+        return SizedBox(
+          width: MediaQuery.of(context).size.width / crossAxisCount - 40,
+          child: _buildCategoryCard(entry.key),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildCategoryCard(int index) {
+    return InkWell(
+      onTap: () {
+        setState(() {
+          _selectedIndex = index;
+        });
+      },
+      child: Container(
+        width: 200,
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: const Color(0xFF112240),
+          borderRadius: BorderRadius.circular(15),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.2),
+              blurRadius: 10,
+              spreadRadius: 2,
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              _categories[index]['icon'],
+              size: 40,
+              color: const Color(0xFF64FFDA),
+            ),
+            const SizedBox(height: 15),
+            Text(
+              _categories[index]['title'],
+              style: GoogleFonts.poppins(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

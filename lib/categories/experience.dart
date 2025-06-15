@@ -1,0 +1,118 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:responsive_builder/responsive_builder.dart';
+
+class Experience extends StatelessWidget {
+  const Experience({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+        child: ScreenTypeLayout.builder(
+          mobile: (context) => _buildLayout(context, isMobile: true),
+          tablet: (context) => _buildLayout(context, isTablet: true),
+          desktop: (context) => _buildLayout(context, isDesktop: true),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLayout(BuildContext context, {bool isMobile = false, bool isTablet = false, bool isDesktop = false}) {
+    double cardWidth = MediaQuery.of(context).size.width;
+    double titleSize = isMobile ? 24 : 32;
+    double cardPadding = isMobile ? 15 : 20;
+    
+    if (isDesktop) {
+      cardWidth = cardWidth * 0.6; // 60% of screen width for desktop
+    } else if (isTablet) {
+      cardWidth = cardWidth * 0.8; // 80% of screen width for tablet
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Experience',
+          style: GoogleFonts.poppins(
+            fontSize: titleSize,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        const SizedBox(height: 30),
+        _buildExperienceCard(
+          'Flutter Developer',
+          'Self Employee',
+          '2024 - Present',
+          'Developing cross-platform mobile applications using Flutter framework.',
+          cardWidth,
+          cardPadding,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildExperienceCard(
+    String position,
+    String company,
+    String duration,
+    String description,
+    double cardWidth,
+    double padding,
+  ) {
+    return Container(
+      width: cardWidth,
+      decoration: BoxDecoration(
+        color: const Color(0xFF112240),
+        borderRadius: BorderRadius.circular(15),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2),
+            blurRadius: 10,
+            spreadRadius: 2,
+          ),
+        ],
+      ),
+      padding: EdgeInsets.all(padding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            position,
+            style: GoogleFonts.poppins(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            company,
+            style: GoogleFonts.poppins(
+              fontSize: 16,
+              color: const Color(0xFF64FFDA),
+            ),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            duration,
+            style: GoogleFonts.poppins(
+              fontSize: 14,
+              color: Colors.grey[400],
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            description,
+            style: GoogleFonts.poppins(
+              fontSize: 14,
+              color: Colors.grey[400],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
