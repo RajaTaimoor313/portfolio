@@ -53,17 +53,23 @@ class _ExploreState extends State<Explore> {
           child: Row(
             children: [
               IconButton(
-                icon: Icon(Icons.arrow_back, color: Colors.white),
+                icon: const Icon(Icons.arrow_back, color: Colors.white),
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => HomePage()),
-                  );
+                  if (_selectedIndex != -1) {
+                    setState(() {
+                      _selectedIndex = -1;
+                    });
+                  } else {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => HomePage()),
+                    );
+                  }
                 },
               ),
               const Spacer(),
               Text(
-                'Explore',
+                _selectedIndex == -1 ? 'Explore' : _categories[_selectedIndex]['title'],
                 style: GoogleFonts.poppins(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,

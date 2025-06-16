@@ -28,9 +28,9 @@ class Projects extends StatelessWidget {
             ),
             const SizedBox(height: 30),
             ScreenTypeLayout.builder(
-              mobile: (context) => _buildProjectGrid(context, 1, 1.2),
-              tablet: (context) => _buildProjectGrid(context, 2, 1.3),
-              desktop: (context) => _buildProjectGrid(context, 3, 1.5),
+              mobile: (context) => _buildProjectGrid(context, 1),
+              tablet: (context) => _buildProjectGrid(context, 2),
+              desktop: (context) => _buildProjectGrid(context, 3),
             ),
           ],
         ),
@@ -38,26 +38,28 @@ class Projects extends StatelessWidget {
     );
   }
 
-  Widget _buildProjectGrid(BuildContext context, int crossAxisCount, double childAspectRatio) {
-    return GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisCount: crossAxisCount,
-      mainAxisSpacing: 20,
-      crossAxisSpacing: 20,
-      childAspectRatio: childAspectRatio,
+  Widget _buildProjectGrid(BuildContext context, int columns) {
+    final width = MediaQuery.of(context).size.width;
+    final padding = 20.0;
+    final cardWidth = (width - (padding * 2) - (padding * (columns - 1))) / columns;
+    
+    return Wrap(
+      spacing: padding,
+      runSpacing: padding,
       children: [
         _buildProjectCard(
           'Clothify',
           'A full-featured Virtual try-on application with 3d dresses and AI Assistant',
           'https://github.com/RajaTaimoor313/Clothify',
           Icons.checkroom,
+          cardWidth,
         ),
         _buildProjectCard(
           'Records Keeper',
           'A Data Entry application that keep all the records of a Business',
           'https://github.com/RajaTaimoor313/Records-Keeper',
           Icons.business,
+          cardWidth,
         ),
       ],
     );
@@ -68,8 +70,10 @@ class Projects extends StatelessWidget {
     String description,
     String url,
     IconData icon,
+    double cardWidth,
   ) {
     return Container(
+      width: cardWidth,
       decoration: BoxDecoration(
         color: const Color(0xFF112240),
         borderRadius: BorderRadius.circular(15),
@@ -90,6 +94,7 @@ class Projects extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
                   icon,

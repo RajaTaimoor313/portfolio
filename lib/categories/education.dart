@@ -19,11 +19,16 @@ class Education extends StatelessWidget {
     );
   }
 
-  Widget _buildLayout(BuildContext context, {bool isMobile = false, bool isTablet = false, bool isDesktop = false}) {
+  Widget _buildLayout(
+    BuildContext context, {
+    bool isMobile = false,
+    bool isTablet = false,
+    bool isDesktop = false,
+  }) {
     double cardWidth = MediaQuery.of(context).size.width;
     double titleSize = isMobile ? 24 : 32;
     double cardPadding = isMobile ? 15 : 20;
-    
+
     if (isDesktop) {
       cardWidth = cardWidth * 0.6; // 60% of screen width for desktop
     } else if (isTablet) {
@@ -46,7 +51,28 @@ class Education extends StatelessWidget {
           'BS in Information Technology',
           'University of Gujrat',
           '2021 - 2025',
+          'CGPA:  3.1/4.0',
           'Relevant Coursework: Mobile App Development, Web Development, Artificial Intelligence',
+          cardWidth,
+          cardPadding,
+        ),
+        const SizedBox(height: 15),
+        _buildEducationCard(
+          'FSC Pre-Engineering',
+          'Zamindar College Gujrat',
+          '2018 - 2020',
+          'Result:  863/1100',
+          'Relevant Coursework: Physics, Chemistry, Mathematics',
+          cardWidth,
+          cardPadding,
+        ),
+        const SizedBox(height: 15),
+        _buildEducationCard(
+          'Matric',
+          'Municipal School for Boys Gujrat',
+          '2016 - 2018',
+          'Result:  1003/1100',
+          'Relevant Coursework: Physics, Chemistry, Biology',
           cardWidth,
           cardPadding,
         ),
@@ -58,6 +84,7 @@ class Education extends StatelessWidget {
     String degree,
     String institution,
     String duration,
+    String result,
     String description,
     double cardWidth,
     double padding,
@@ -98,18 +125,20 @@ class Education extends StatelessWidget {
           const SizedBox(height: 5),
           Text(
             duration,
+            style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[400]),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            result,
             style: GoogleFonts.poppins(
               fontSize: 14,
-              color: Colors.grey[400],
+              color: const Color(0xFF64FFDA),
             ),
           ),
           const SizedBox(height: 10),
           Text(
             description,
-            style: GoogleFonts.poppins(
-              fontSize: 14,
-              color: Colors.grey[400],
-            ),
+            style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[400]),
           ),
         ],
       ),

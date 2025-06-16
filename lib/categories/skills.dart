@@ -23,9 +23,9 @@ class Skills extends StatelessWidget {
             ),
             const SizedBox(height: 30),
             ScreenTypeLayout.builder(
-              mobile: (context) => _buildSkillGrid(context, 1, 1.2),
-              tablet: (context) => _buildSkillGrid(context, 2, 1.5),
-              desktop: (context) => _buildSkillGrid(context, 3, 2.0),
+              mobile: (context) => _buildSkillGrid(context, 1),
+              tablet: (context) => _buildSkillGrid(context, 2),
+              desktop: (context) => _buildSkillGrid(context, 3),
             ),
           ],
         ),
@@ -33,27 +33,28 @@ class Skills extends StatelessWidget {
     );
   }
 
-  Widget _buildSkillGrid(BuildContext context, int crossAxisCount, double childAspectRatio) {
-    return GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisCount: crossAxisCount,
-      mainAxisSpacing: 20,
-      crossAxisSpacing: 20,
-      childAspectRatio: childAspectRatio,
+  Widget _buildSkillGrid(BuildContext context, int columns) {
+    final width = MediaQuery.of(context).size.width;
+    final padding = 20.0;
+    final cardWidth = (width - (padding * 2) - (padding * (columns - 1))) / columns;
+
+    return Wrap(
+      spacing: padding,
+      runSpacing: padding,
       children: [
-        _buildSkillCard('Flutter', Icons.flutter_dash),
-        _buildSkillCard('Dart', Icons.code),
-        _buildSkillCard('UI/UX Design', Icons.design_services),
-        _buildSkillCard('State Management', Icons.storage),
-        _buildSkillCard('API Integration', Icons.api),
-        _buildSkillCard('Git & GitHub', Icons.source),
+        _buildSkillCard('Flutter', Icons.flutter_dash, cardWidth),
+        _buildSkillCard('Dart', Icons.code, cardWidth),
+        _buildSkillCard('UI/UX Design', Icons.design_services, cardWidth),
+        _buildSkillCard('Firebase', Icons.cloud, cardWidth),
+        _buildSkillCard('API Integration', Icons.api, cardWidth),
+        _buildSkillCard('Git & GitHub', Icons.source, cardWidth),
       ],
     );
   }
 
-  Widget _buildSkillCard(String skill, IconData icon) {
+  Widget _buildSkillCard(String skill, IconData icon, double cardWidth) {
     return Container(
+      width: cardWidth,
       decoration: BoxDecoration(
         color: const Color(0xFF112240),
         borderRadius: BorderRadius.circular(15),
@@ -68,6 +69,7 @@ class Skills extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
