@@ -9,7 +9,10 @@ class Experience extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+        padding: EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: MediaQuery.of(context).size.width > 600 ? 40 : 20,
+        ),
         child: ScreenTypeLayout.builder(
           mobile: (context) => _buildLayout(context, isMobile: true),
           tablet: (context) => _buildLayout(context, isTablet: true),
@@ -19,11 +22,16 @@ class Experience extends StatelessWidget {
     );
   }
 
-  Widget _buildLayout(BuildContext context, {bool isMobile = false, bool isTablet = false, bool isDesktop = false}) {
+  Widget _buildLayout(
+    BuildContext context, {
+    bool isMobile = false,
+    bool isTablet = false,
+    bool isDesktop = false,
+  }) {
     double cardWidth = MediaQuery.of(context).size.width;
     double titleSize = isMobile ? 24 : 32;
     double cardPadding = isMobile ? 15 : 20;
-    
+
     if (isDesktop) {
       cardWidth = cardWidth * 0.6; // 60% of screen width for desktop
     } else if (isTablet) {
@@ -98,18 +106,12 @@ class Experience extends StatelessWidget {
           const SizedBox(height: 5),
           Text(
             duration,
-            style: GoogleFonts.poppins(
-              fontSize: 14,
-              color: Colors.grey[400],
-            ),
+            style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[400]),
           ),
           const SizedBox(height: 10),
           Text(
             description,
-            style: GoogleFonts.poppins(
-              fontSize: 14,
-              color: Colors.grey[400],
-            ),
+            style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[400]),
           ),
         ],
       ),

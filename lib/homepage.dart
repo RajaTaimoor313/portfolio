@@ -94,62 +94,6 @@ class HomePage extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 30),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Column(
-                  children: [
-                    _buildSocialButton(
-                      Icons.code,
-                      'https://github.com/RajaTaimoor313',
-                      Colors.white,
-                    ),
-                    Text(
-                      'GitHub',
-                      style: GoogleFonts.poppins(
-                        color: Colors.white,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(width: 20),
-                Column(
-                  children: [
-                    _buildSocialButton(
-                      Icons.business,
-                      'https://www.linkedin.com/in/raja-taimoor-hussain-003b92363',
-                      Colors.blue,
-                    ),
-                    Text(
-                      'LinkedIn',
-                      style: GoogleFonts.poppins(
-                        color: Colors.white,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(width: 20),
-                Column(
-                  children: [
-                    _buildSocialButton(
-                      Icons.email,
-                      'https://mail.google.com/mail/?view=cm&fs=1&to=taimoor.callous@gmail.com&su=Let%27s%20Create%20Something%20Amazing%20Together',
-                      Colors.red,
-                    ),
-                    Text(
-                      'Email',
-                      style: GoogleFonts.poppins(
-                        color: Colors.white,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            const SizedBox(height: 30),
             ElevatedButton(
               onPressed: () {
                 Navigator.push(
@@ -247,68 +191,13 @@ class HomePage extends StatelessWidget {
                   Text(
                     'Passionate about creating beautiful and functional mobile applications. '
                     'Always eager to learn and explore new technologies. '
-                    'Specializing in Flutter development with a keen eye for UI/UX design. '
+                    'Specializing in Flutter development with a keen eye for UI/UX design. \n\n'
                     'Let\'s transform your ideas into reality!',
                     style: GoogleFonts.poppins(
                       fontSize: 18,
                       color: Colors.grey[400],
                       height: 1.6,
                     ),
-                  ),
-                  const SizedBox(height: 40),
-                  Row(
-                    children: [
-                      Column(
-                        children: [
-                          _buildSocialButton(
-                            Icons.code,
-                            'https://github.com/RajaTaimoor313',
-                            Colors.white,
-                          ),
-                          Text(
-                            'GitHub',
-                            style: GoogleFonts.poppins(
-                              color: Colors.white,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(width: 20),
-                      Column(
-                        children: [
-                          _buildSocialButton(
-                            Icons.business,
-                            'https://www.linkedin.com/in/raja-taimoor-hussain-003b92363',
-                            Colors.blue,
-                          ),
-                          Text(
-                            'LinkedIn',
-                            style: GoogleFonts.poppins(
-                              color: Colors.white,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(width: 20),
-                      Column(
-                        children: [
-                          _buildSocialButton(
-                            Icons.email,
-                            'https://mail.google.com/mail/?view=cm&fs=1&to=taimoor.callous@gmail.com&su=Let%27s%20Create%20Something%20Amazing%20Together',
-                            Colors.red,
-                          ),
-                          Text(
-                            'Email',
-                            style: GoogleFonts.poppins(
-                              color: Colors.white,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
                   ),
                   const SizedBox(height: 40),
                   ElevatedButton(

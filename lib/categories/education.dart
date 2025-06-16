@@ -9,7 +9,10 @@ class Education extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+        padding: EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: MediaQuery.of(context).size.width > 600 ? 40 : 20,
+        ),
         child: ScreenTypeLayout.builder(
           mobile: (context) => _buildLayout(context, isMobile: true),
           tablet: (context) => _buildLayout(context, isTablet: true),

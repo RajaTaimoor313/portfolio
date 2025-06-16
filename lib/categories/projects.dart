@@ -14,7 +14,10 @@ class Projects extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+        padding: EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: MediaQuery.of(context).size.width > 600 ? 40 : 20,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -41,8 +44,9 @@ class Projects extends StatelessWidget {
   Widget _buildProjectGrid(BuildContext context, int columns) {
     final width = MediaQuery.of(context).size.width;
     final padding = 20.0;
-    final cardWidth = (width - (padding * 2) - (padding * (columns - 1))) / columns;
-    
+    final cardWidth =
+        (width - (padding * 2) - (padding * (columns - 1))) / columns;
+
     return Wrap(
       spacing: padding,
       runSpacing: padding,
@@ -96,11 +100,7 @@ class Projects extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  icon,
-                  color: const Color(0xFF64FFDA),
-                  size: 40,
-                ),
+                Icon(icon, color: const Color(0xFF64FFDA), size: 40),
                 const SizedBox(height: 15),
                 Text(
                   title,

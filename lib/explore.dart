@@ -6,7 +6,7 @@ import 'categories/projects.dart';
 import 'categories/skills.dart';
 import 'categories/education.dart';
 import 'categories/experience.dart';
-import 'categories/cv.dart';
+import 'categories/resume.dart';
 import 'categories/contact.dart';
 
 class Explore extends StatefulWidget {
@@ -28,7 +28,7 @@ class _ExploreState extends State<Explore> {
       'icon': Icons.business_center,
       'widget': const Experience(),
     },
-    {'title': 'CV', 'icon': Icons.description, 'widget': const CV()},
+    {'title': 'Resume', 'icon': Icons.description, 'widget': const Resume()},
     {'title': 'Contact', 'icon': Icons.contact_mail, 'widget': const Contact()},
   ];
 
@@ -69,7 +69,9 @@ class _ExploreState extends State<Explore> {
               ),
               const Spacer(),
               Text(
-                _selectedIndex == -1 ? 'Explore' : _categories[_selectedIndex]['title'],
+                _selectedIndex == -1
+                    ? 'Explore'
+                    : _categories[_selectedIndex]['title'],
                 style: GoogleFonts.poppins(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -147,7 +149,7 @@ class _ExploreState extends State<Explore> {
             color: const Color(0xFF112240),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.2), 
+                color: Colors.black.withOpacity(0.2),
                 blurRadius: 10,
                 spreadRadius: 2,
               ),

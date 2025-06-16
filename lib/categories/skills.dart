@@ -9,7 +9,10 @@ class Skills extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+        padding: EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: MediaQuery.of(context).size.width > 600 ? 40 : 20,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -36,7 +39,8 @@ class Skills extends StatelessWidget {
   Widget _buildSkillGrid(BuildContext context, int columns) {
     final width = MediaQuery.of(context).size.width;
     final padding = 20.0;
-    final cardWidth = (width - (padding * 2) - (padding * (columns - 1))) / columns;
+    final cardWidth =
+        (width - (padding * 2) - (padding * (columns - 1))) / columns;
 
     return Wrap(
       spacing: padding,
@@ -72,11 +76,7 @@ class Skills extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              icon,
-              color: const Color(0xFF64FFDA),
-              size: 40,
-            ),
+            Icon(icon, color: const Color(0xFF64FFDA), size: 40),
             const SizedBox(height: 10),
             Text(
               skill,
