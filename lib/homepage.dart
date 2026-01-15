@@ -2,15 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'dart:html' as html;
 import 'explore.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  void _launchURL(String url) {
-    html.window.open(url, '_blank');
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,13 +19,6 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  Widget _buildSocialButton(IconData icon, String url, Color color) {
-    return IconButton(
-      icon: Icon(icon, color: color),
-      onPressed: () => _launchURL(url),
-      hoverColor: Colors.transparent,
-    );
-  }
 
   Widget _buildMobileLayout(BuildContext context) {
     return SingleChildScrollView(

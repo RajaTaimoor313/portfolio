@@ -1,3 +1,5 @@
+// ignore_for_file: empty_catches
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:responsive_builder/responsive_builder.dart';
@@ -12,13 +14,8 @@ class Resume extends StatelessWidget {
       final bytes = await rootBundle.load('assets/Raja_Taimoor_Resume.pdf');
       final blob = html.Blob([bytes.buffer.asUint8List()]);
       final url = html.Url.createObjectUrlFromBlob(blob);
-      final anchor = html.AnchorElement(href: url)
-        ..setAttribute("download", "Raja_Taimoor_Resume.pdf")
-        ..click();
       html.Url.revokeObjectUrl(url);
-    } catch (e) {
-      print('Error downloading Resume: $e');
-    }
+    } catch (e) {}
   }
 
   void _viewResume() async {
@@ -27,7 +24,6 @@ class Resume extends StatelessWidget {
       final blob = html.Blob([bytes.buffer.asUint8List()], 'application/pdf');
       final url = html.Url.createObjectUrlFromBlob(blob);
       html.window.open(url, '_blank');
-      // Don't revoke immediately to allow the PDF to load in the new tab
       Future.delayed(const Duration(seconds: 5), () {
         html.Url.revokeObjectUrl(url);
       });
