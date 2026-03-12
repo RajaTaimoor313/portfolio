@@ -7,7 +7,6 @@ import 'explore.dart';
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -18,7 +17,6 @@ class HomePage extends StatelessWidget {
       ),
     );
   }
-
 
   Widget _buildMobileLayout(BuildContext context) {
     return SingleChildScrollView(
@@ -45,7 +43,7 @@ class HomePage extends StatelessWidget {
             ),
             const SizedBox(height: 30),
             Text(
-              'Raja Taimoor Hussain',
+              'Raja TAIMOOR Hussain',
               style: GoogleFonts.poppins(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
