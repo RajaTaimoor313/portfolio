@@ -43,7 +43,7 @@ class HomePage extends StatelessWidget {
             ),
             const SizedBox(height: 30),
             Text(
-              'Raja TAIMOOR Hussain',
+              'Raja Taimoor Hussain',
               style: GoogleFonts.poppins(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
