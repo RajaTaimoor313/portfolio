@@ -241,14 +241,24 @@ class _ContactState extends State<Contact> {
                   ),
                   child: Column(
                     children: [
-                      InkWell(
-                        onTap: _showPasswordDialog,
-                        child: Text(
-                          'Send Me a Message',
-                          style: GoogleFonts.poppins(
-                            fontSize: titleSize * 0.7,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
+                      Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(8),
+                          onTap: _showPasswordDialog,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 6,
+                            ),
+                            child: Text(
+                              'Send Me a Message',
+                              style: GoogleFonts.poppins(
+                                fontSize: titleSize * 0.7,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
                           ),
                         ),
                       ),

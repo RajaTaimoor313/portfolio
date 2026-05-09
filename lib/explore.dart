@@ -10,7 +10,14 @@ import 'categories/resume.dart';
 import 'categories/contact.dart';
 
 class Explore extends StatefulWidget {
-  const Explore({super.key});
+  const Explore({
+    super.key,
+    this.initialIndex = -1,
+    this.focusedMode = false,
+  });
+
+  final int initialIndex;
+  final bool focusedMode;
 
   @override
   State<Explore> createState() => _ExploreState();
@@ -18,6 +25,24 @@ class Explore extends StatefulWidget {
 
 class _ExploreState extends State<Explore> {
   int _selectedIndex = -1;
+
+  void _handleBack(BuildContext context) {
+    if (widget.focusedMode) {
+      Navigator.pop(context);
+      return;
+    }
+
+    if (_selectedIndex != -1) {
+      setState(() {
+        _selectedIndex = -1;
+      });
+    } else {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => HomePage()),
+      );
+    }
+  }
 
   final List<Map<String, dynamic>> _categories = [
     {'title': 'Projects', 'icon': Icons.work, 'widget': const Projects()},
@@ -33,6 +58,14 @@ class _ExploreState extends State<Explore> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.initialIndex >= 0 && widget.initialIndex < _categories.length) {
+      _selectedIndex = widget.initialIndex;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF0A192F),
@@ -46,7 +79,6 @@ class _ExploreState extends State<Explore> {
   Widget _buildMobileLayout(BuildContext context) {
     return Column(
       children: [
-        // Mobile App Bar
         Container(
           padding: const EdgeInsets.all(20),
           color: const Color(0xFF112240),
@@ -54,18 +86,7 @@ class _ExploreState extends State<Explore> {
             children: [
               IconButton(
                 icon: const Icon(Icons.arrow_back, color: Colors.white),
-                onPressed: () {
-                  if (_selectedIndex != -1) {
-                    setState(() {
-                      _selectedIndex = -1;
-                    });
-                  } else {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => HomePage()),
-                    );
-                  }
-                },
+                onPressed: () => _handleBack(context),
               ),
               const Spacer(),
               Text(
@@ -79,20 +100,22 @@ class _ExploreState extends State<Explore> {
                 ),
               ),
               const Spacer(),
-              IconButton(
-                icon: const Icon(Icons.menu, color: Colors.white),
-                onPressed: () {
-                  showModalBottomSheet(
-                    context: context,
-                    backgroundColor: const Color(0xFF112240),
-                    builder: (context) => _buildMobileNavigation(),
-                  );
-                },
-              ),
+              if (!widget.focusedMode)
+                IconButton(
+                  icon: const Icon(Icons.menu, color: Colors.white),
+                  onPressed: () {
+                    showModalBottomSheet(
+                      context: context,
+                      backgroundColor: const Color(0xFF112240),
+                      builder: (context) => _buildMobileNavigation(),
+                    );
+                  },
+                )
+              else
+                const SizedBox(width: 48),
             ],
           ),
         ),
-        // Content Area
         Expanded(
           child: _selectedIndex == -1
               ? _buildWelcomeScreen()
@@ -140,9 +163,38 @@ class _ExploreState extends State<Explore> {
   }
 
   Widget _buildDesktopLayout(BuildContext context) {
+    if (widget.focusedMode && _selectedIndex != -1) {
+      return Column(
+        children: [
+          Container(
+            width: double.infinity,
+            color: const Color(0xFF112240),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: Row(
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.arrow_back, color: Colors.white),
+                  onPressed: () => _handleBack(context),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  _categories[_selectedIndex]['title'],
+                  style: GoogleFonts.poppins(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(child: _categories[_selectedIndex]['widget']),
+        ],
+      );
+    }
+
     return Row(
       children: [
-        // Navigation Sidebar
         Container(
           width: 250,
           decoration: BoxDecoration(
