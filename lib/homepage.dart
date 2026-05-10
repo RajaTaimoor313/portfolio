@@ -11,6 +11,33 @@ class HomePage extends StatelessWidget {
   static const Color _surface = Color(0xFF112240);
   static const Color _accent = Color(0xFF64FFDA);
 
+  static Route<T> _createAnimatedRoute<T>(Widget page) {
+    return PageRouteBuilder<T>(
+      pageBuilder: (context, animation, secondaryAnimation) => page,
+      transitionDuration: const Duration(milliseconds: 600),
+      reverseTransitionDuration: const Duration(milliseconds: 400),
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        const begin = Offset(1.0, 0.0);
+        const end = Offset.zero;
+        const curve = Curves.easeInOutCubic;
+        
+        var tween = Tween(begin: begin, end: end).chain(
+          CurveTween(curve: curve),
+        );
+        
+        var offsetAnimation = animation.drive(tween);
+        
+        return SlideTransition(
+          position: offsetAnimation,
+          child: FadeTransition(
+            opacity: animation,
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -409,32 +436,19 @@ class HomePage extends StatelessWidget {
   }
 
   Widget _buildActionButtons(BuildContext context, {required bool isMobile}) {
-    final secondary = OutlinedButton.icon(
+    final secondary = _AnimatedButton(
       onPressed: () {
         Navigator.push(
           context,
-          MaterialPageRoute(
-            builder: (context) =>
-                const Explore(initialIndex: 5, focusedMode: true),
+          _createAnimatedRoute(
+            const Explore(initialIndex: 5, focusedMode: true),
           ),
         );
       },
-      style: OutlinedButton.styleFrom(
-        foregroundColor: Colors.white,
-        side: BorderSide(color: Colors.white.withOpacity(0.28)),
-        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-      icon: const Icon(Icons.mail_outline_rounded, size: 18),
-      label: Text(
-        'Get In Touch',
-        style: GoogleFonts.poppins(fontWeight: FontWeight.w500),
-      ),
+      icon: Icons.mail_outline_rounded,
+      label: 'Get In Touch',
+      isMobile: isMobile,
     );
-
-    if (isMobile) {
-      return SizedBox(width: double.infinity, child: secondary);
-    }
 
     return secondary;
   }
@@ -461,8 +475,8 @@ class HomePage extends StatelessWidget {
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => Explore(
+                  _createAnimatedRoute(
+                    Explore(
                       initialIndex: item.index,
                       focusedMode: true,
                     ),
@@ -558,7 +572,7 @@ class _SkillChip extends StatelessWidget {
   }
 }
 
-class _QuickAccessCard extends StatelessWidget {
+class _QuickAccessCard extends StatefulWidget {
   const _QuickAccessCard({
     required this.title,
     required this.icon,
@@ -570,35 +584,280 @@ class _QuickAccessCard extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  State<_QuickAccessCard> createState() => _QuickAccessCardState();
+}
+
+class _QuickAccessCardState extends State<_QuickAccessCard>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _animationController;
+  late Animation<double> _scaleAnimation;
+  late Animation<double> _glowAnimation;
+  bool _isHovered = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _animationController = AnimationController(
+      duration: const Duration(milliseconds: 200),
+      vsync: this,
+    );
+    _scaleAnimation = Tween<double>(
+      begin: 1.0,
+      end: 1.05,
+    ).animate(CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.easeInOut,
+    ));
+    _glowAnimation = Tween<double>(
+      begin: 0.0,
+      end: 0.3,
+    ).animate(CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.easeInOut,
+    ));
+  }
+
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
+
+  void _onHoverChange(bool isHovered) {
+    setState(() {
+      _isHovered = isHovered;
+    });
+    if (isHovered) {
+      _animationController.forward();
+    } else {
+      _animationController.reverse();
+    }
+  }
+
+  void _onTapDown(TapDownDetails details) {
+    _animationController.forward();
+  }
+
+  void _onTapUp(TapUpDetails details) {
+    _animationController.reverse();
+    widget.onTap();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        constraints: const BoxConstraints(minWidth: 150),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        decoration: BoxDecoration(
-          color: HomePage._surface,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.white.withOpacity(0.08)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 18, color: HomePage._accent),
-            const SizedBox(width: 8),
-            Text(
-              title,
-              style: GoogleFonts.poppins(
-                color: Colors.white,
-                fontWeight: FontWeight.w500,
-                fontSize: 13,
+    return MouseRegion(
+      onEnter: (_) => _onHoverChange(true),
+      onExit: (_) => _onHoverChange(false),
+      child: GestureDetector(
+        onTapDown: _onTapDown,
+        onTapUp: _onTapUp,
+        onTapCancel: () => _animationController.reverse(),
+        child: AnimatedBuilder(
+          animation: _animationController,
+          builder: (context, child) {
+            return Transform.scale(
+              scale: _scaleAnimation.value,
+              child: Container(
+                constraints: const BoxConstraints(minWidth: 150),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                decoration: BoxDecoration(
+                  color: HomePage._surface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: _isHovered
+                        ? HomePage._accent.withOpacity(0.4)
+                        : Colors.white.withOpacity(0.08),
+                    width: _isHovered ? 1.5 : 1.0,
+                  ),
+                  boxShadow: [
+                    if (_isHovered)
+                      BoxShadow(
+                        color: HomePage._accent.withOpacity(_glowAnimation.value),
+                        blurRadius: 12,
+                        spreadRadius: 2,
+                      ),
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 4,
+                      spreadRadius: 1,
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      widget.icon,
+                      size: 18,
+                      color: _isHovered
+                          ? HomePage._accent
+                          : HomePage._accent.withOpacity(0.8),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      widget.title,
+                      style: GoogleFonts.poppins(
+                        color: _isHovered
+                            ? HomePage._accent
+                            : Colors.white,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            );
+          },
         ),
       ),
     );
+  }
+}
+
+class _AnimatedButton extends StatefulWidget {
+  const _AnimatedButton({
+    required this.onPressed,
+    required this.icon,
+    required this.label,
+    required this.isMobile,
+  });
+
+  final VoidCallback onPressed;
+  final IconData icon;
+  final String label;
+  final bool isMobile;
+
+  @override
+  State<_AnimatedButton> createState() => _AnimatedButtonState();
+}
+
+class _AnimatedButtonState extends State<_AnimatedButton>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+  late Animation<double> _glowAnimation;
+  bool _isHovered = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 250),
+      vsync: this,
+    );
+    _scaleAnimation = Tween<double>(
+      begin: 1.0,
+      end: 1.03,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOut,
+    ));
+    _glowAnimation = Tween<double>(
+      begin: 0.0,
+      end: 0.4,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOut,
+    ));
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onHoverChange(bool isHovered) {
+    setState(() {
+      _isHovered = isHovered;
+    });
+    if (isHovered) {
+      _controller.forward();
+    } else {
+      _controller.reverse();
+    }
+  }
+
+  void _onTapDown(TapDownDetails details) {
+    _controller.forward();
+  }
+
+  void _onTapUp(TapUpDetails details) {
+    _controller.reverse();
+    widget.onPressed();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final button = MouseRegion(
+      onEnter: (_) => _onHoverChange(true),
+      onExit: (_) => _onHoverChange(false),
+      child: GestureDetector(
+        onTapDown: _onTapDown,
+        onTapUp: _onTapUp,
+        onTapCancel: () => _controller.reverse(),
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) {
+            return Transform.scale(
+              scale: _scaleAnimation.value,
+              child: Container(
+                width: widget.isMobile ? double.infinity : null,
+                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: _isHovered
+                        ? HomePage._accent
+                        : Colors.white.withOpacity(0.28),
+                    width: _isHovered ? 1.5 : 1.0,
+                  ),
+                  boxShadow: [
+                    if (_isHovered)
+                      BoxShadow(
+                        color: HomePage._accent.withOpacity(_glowAnimation.value),
+                        blurRadius: 16,
+                        spreadRadius: 2,
+                      ),
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 8,
+                      spreadRadius: 1,
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisSize: widget.isMobile ? MainAxisSize.max : MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      widget.icon,
+                      size: 18,
+                      color: _isHovered
+                          ? HomePage._accent
+                          : Colors.white,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      widget.label,
+                      style: GoogleFonts.poppins(
+                        color: _isHovered
+                            ? HomePage._accent
+                            : Colors.white,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+
+    return button;
   }
 }
 

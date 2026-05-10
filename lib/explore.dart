@@ -23,8 +23,56 @@ class Explore extends StatefulWidget {
   State<Explore> createState() => _ExploreState();
 }
 
-class _ExploreState extends State<Explore> {
+class _ExploreState extends State<Explore> with TickerProviderStateMixin {
   int _selectedIndex = -1;
+  late AnimationController _slideController;
+  late AnimationController _fadeController;
+  late Animation<Offset> _slideAnimation;
+  late Animation<double> _fadeAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _slideController = AnimationController(
+      duration: const Duration(milliseconds: 500),
+      vsync: this,
+    );
+    _fadeController = AnimationController(
+      duration: const Duration(milliseconds: 300),
+      vsync: this,
+    );
+    
+    _slideAnimation = Tween<Offset>(
+      begin: const Offset(1.0, 0.0),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(
+      parent: _slideController,
+      curve: Curves.easeInOutCubic,
+    ));
+    
+    _fadeAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(
+      parent: _fadeController,
+      curve: Curves.easeInOut,
+    ));
+
+    if (widget.initialIndex >= 0 && widget.initialIndex < _categories.length) {
+      _selectedIndex = widget.initialIndex;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _slideController.forward();
+        _fadeController.forward();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _slideController.dispose();
+    _fadeController.dispose();
+    super.dispose();
+  }
 
   void _handleBack(BuildContext context) {
     if (widget.focusedMode) {
@@ -33,14 +81,34 @@ class _ExploreState extends State<Explore> {
     }
 
     if (_selectedIndex != -1) {
-      setState(() {
-        _selectedIndex = -1;
+      _slideController.reverse().then((_) {
+        _fadeController.reverse().then((_) {
+          setState(() {
+            _selectedIndex = -1;
+          });
+          _slideController.forward();
+          _fadeController.forward();
+        });
       });
     } else {
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => HomePage()),
       );
+    }
+  }
+
+  void _navigateToCategory(int index) {
+    if (_selectedIndex != index) {
+      _slideController.reverse().then((_) {
+        _fadeController.reverse().then((_) {
+          setState(() {
+            _selectedIndex = index;
+          });
+          _slideController.forward();
+          _fadeController.forward();
+        });
+      });
     }
   }
 
@@ -56,14 +124,6 @@ class _ExploreState extends State<Explore> {
     {'title': 'Resume', 'icon': Icons.description, 'widget': const Resume()},
     {'title': 'Contact', 'icon': Icons.contact_mail, 'widget': const Contact()},
   ];
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.initialIndex >= 0 && widget.initialIndex < _categories.length) {
-      _selectedIndex = widget.initialIndex;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -117,9 +177,18 @@ class _ExploreState extends State<Explore> {
           ),
         ),
         Expanded(
-          child: _selectedIndex == -1
-              ? _buildWelcomeScreen()
-              : _categories[_selectedIndex]['widget'],
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            child: _selectedIndex == -1
+                ? _buildWelcomeScreen()
+                : SlideTransition(
+                    position: _slideAnimation,
+                    child: FadeTransition(
+                      opacity: _fadeAnimation,
+                      child: _categories[_selectedIndex]['widget'],
+                    ),
+                  ),
+          ),
         ),
       ],
     );
@@ -151,9 +220,7 @@ class _ExploreState extends State<Explore> {
                 ),
               ),
               onTap: () {
-                setState(() {
-                  _selectedIndex = i;
-                });
+                _navigateToCategory(i);
                 Navigator.pop(context);
               },
             ),
@@ -248,9 +315,18 @@ class _ExploreState extends State<Explore> {
         ),
         // Content Area
         Expanded(
-          child: _selectedIndex == -1
-              ? _buildWelcomeScreen()
-              : _categories[_selectedIndex]['widget'],
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            child: _selectedIndex == -1
+                ? _buildWelcomeScreen()
+                : SlideTransition(
+                    position: _slideAnimation,
+                    child: FadeTransition(
+                      opacity: _fadeAnimation,
+                      child: _categories[_selectedIndex]['widget'],
+                    ),
+                  ),
+          ),
         ),
       ],
     );
@@ -271,11 +347,7 @@ class _ExploreState extends State<Explore> {
         ),
       ),
       selected: isSelected,
-      onTap: () {
-        setState(() {
-          _selectedIndex = index;
-        });
-      },
+      onTap: () => _navigateToCategory(index),
     );
   }
 
@@ -325,11 +397,7 @@ class _ExploreState extends State<Explore> {
 
   Widget _buildCategoryCard(int index) {
     return InkWell(
-      onTap: () {
-        setState(() {
-          _selectedIndex = index;
-        });
-      },
+      onTap: () => _navigateToCategory(index),
       child: Container(
         width: 200,
         padding: const EdgeInsets.all(20),
