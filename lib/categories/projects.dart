@@ -10,6 +10,15 @@ class Projects extends StatelessWidget {
     html.window.open(url, '_blank');
   }
 
+  void _openAsset(String assetPath) {
+    final uri = Uri.base.resolve(assetPath);
+    html.window.open(uri.toString(), '_blank');
+  }
+
+  void _playVideo(String assetPath) {
+    _openAsset(assetPath);
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -54,14 +63,14 @@ class Projects extends StatelessWidget {
         _buildProjectCard(
           'Clothify',
           'A full-featured Virtual try-on application with 3d dresses and AI Assistant',
-          'https://github.com/RajaTaimoor313/Clothify',
+          () => _openAsset('assets/clothify_project.pdf'),
           Icons.checkroom,
           cardWidth,
         ),
         _buildProjectCard(
           'Records Keeper',
           'A Data Entry application that keep all the records of a Business',
-          'https://github.com/RajaTaimoor313/Records-Keeper',
+          () => _launchURL('https://www.youtube.com/watch?v=bc3vI0-JEMk'),
           Icons.business,
           cardWidth,
         ),
@@ -72,7 +81,7 @@ class Projects extends StatelessWidget {
   Widget _buildProjectCard(
     String title,
     String description,
-    String url,
+    VoidCallback onTap,
     IconData icon,
     double cardWidth,
   ) {
@@ -92,7 +101,7 @@ class Projects extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: () => _launchURL(url),
+          onTap: onTap,
           borderRadius: BorderRadius.circular(15),
           child: Padding(
             padding: const EdgeInsets.all(20),

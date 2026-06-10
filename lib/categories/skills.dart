@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 
@@ -46,17 +47,18 @@ class Skills extends StatelessWidget {
       spacing: padding,
       runSpacing: padding,
       children: [
-        _buildSkillCard('Flutter', Icons.flutter_dash, cardWidth),
-        _buildSkillCard('Dart', Icons.code, cardWidth),
-        _buildSkillCard('UI/UX Design', Icons.design_services, cardWidth),
-        _buildSkillCard('Firebase', Icons.cloud, cardWidth),
-        _buildSkillCard('API Integration', Icons.api, cardWidth),
-        _buildSkillCard('Git & GitHub', Icons.source, cardWidth),
+        _buildSkillCard('Flutter', FaIcon(FontAwesomeIcons.flutter), cardWidth),
+        _buildSkillCard('Dart', FaIcon(FontAwesomeIcons.code), cardWidth),
+        _buildSkillCard('Python', FaIcon(FontAwesomeIcons.python), cardWidth),
+        _buildSkillCard('UI/UX Design', FaIcon(FontAwesomeIcons.paintbrush), cardWidth),
+        _buildSkillCard('Firebase', FaIcon(FontAwesomeIcons.fire), cardWidth),
+        _buildSkillCard('API Integration', FaIcon(FontAwesomeIcons.plug), cardWidth),
+        _buildSkillCard('Git & GitHub', FaIcon(FontAwesomeIcons.github), cardWidth),
       ],
     );
   }
 
-  Widget _buildSkillCard(String skill, IconData icon, double cardWidth) {
+  Widget _buildSkillCard(String skill, Widget icon, double cardWidth) {
     return Container(
       width: cardWidth,
       decoration: BoxDecoration(
@@ -76,7 +78,13 @@ class Skills extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: const Color(0xFF64FFDA), size: 40),
+            IconTheme(
+              data: const IconThemeData(
+                color: Color(0xFF64FFDA),
+                size: 40,
+              ),
+              child: icon,
+            ),
             const SizedBox(height: 10),
             Text(
               skill,

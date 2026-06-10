@@ -19,6 +19,7 @@ dependencies:
   firebase_auth: ^4.17.9
   firebase_analytics: ^10.8.10
   intl: ^0.19.0
+  font_awesome_flutter: ^11.0.0
 
   cupertino_icons: ^1.0.8
 
@@ -33,3 +34,5 @@ flutter:
   assets:
     - assets/profile.png
     - assets/Raja_Taimoor_Resume.pdf
+    - assets/Haider_Traders_Video.mp4
+    - assets/clothify_project.pdf
