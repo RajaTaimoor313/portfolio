@@ -3,6 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 import 'dart:html' as html;
 
+import 'clothify_project.dart';
+
 class Projects extends StatelessWidget {
   const Projects({super.key});
 
@@ -63,7 +65,12 @@ class Projects extends StatelessWidget {
         _buildProjectCard(
           'Clothify',
           'A full-featured Virtual try-on application with 3d dresses and AI Assistant',
-          () => _openAsset('assets/clothify_project.pdf'),
+          () => Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const ClothifyProject(),
+            ),
+          ),
           Icons.checkroom,
           cardWidth,
         ),
