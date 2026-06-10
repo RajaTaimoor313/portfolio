@@ -11,8 +11,8 @@ class Projects extends StatelessWidget {
   }
 
   void _openAsset(String assetPath) {
-    final uri = Uri.base.resolve(assetPath);
-    html.window.open(uri.toString(), '_blank');
+    final normalizedPath = assetPath.startsWith('/') ? assetPath : '/$assetPath';
+    html.window.open(normalizedPath, '_blank');
   }
 
   void _playVideo(String assetPath) {
