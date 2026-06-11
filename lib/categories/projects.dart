@@ -12,15 +12,19 @@ class Projects extends StatelessWidget {
   }
 
   void _openPdfAsset(String assetPath) async {
+    // Open the window immediately while still in the user gesture callback,
+    // otherwise browsers block the popup after the async await below.
+    final newWindow = html.window.open('', '_blank');
     try {
       final bytes = await rootBundle.load(assetPath);
       final blob = html.Blob([bytes.buffer.asUint8List()], 'application/pdf');
       final url = html.Url.createObjectUrlFromBlob(blob);
-      html.window.open(url, '_blank');
+      newWindow?.location.href = url;
       Future.delayed(const Duration(seconds: 5), () {
         html.Url.revokeObjectUrl(url);
       });
     } catch (e) {
+      newWindow?.close();
       print('Error opening PDF: $e');
     }
   }
@@ -78,6 +82,20 @@ class Projects extends StatelessWidget {
           'A Data Entry application that keep all the records of a Business',
           () => _launchURL('https://www.youtube.com/watch?v=bc3vI0-JEMk'),
           Icons.business,
+          cardWidth,
+        ),
+        _buildProjectCard(
+          'Al-Qaim Petroleum',
+          'Petrol Pump Management Web App for tracking sales, stock, loans, and profits',
+          () => (),
+          Icons.local_gas_station,
+          cardWidth,
+        ),
+        _buildProjectCard(
+          'File Encrypter Tool',
+          'AES-256 file encryption tool for secure file protection and password-based decryption',
+          () => (),
+          Icons.enhanced_encryption,
           cardWidth,
         ),
       ],
