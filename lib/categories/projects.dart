@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 import 'dart:html' as html;
-
-import 'clothify_project.dart';
 
 class Projects extends StatelessWidget {
   const Projects({super.key});
@@ -12,13 +11,18 @@ class Projects extends StatelessWidget {
     html.window.open(url, '_blank');
   }
 
-  void _openAsset(String assetPath) {
-    final normalizedPath = assetPath.startsWith('/') ? assetPath : '/$assetPath';
-    html.window.open(normalizedPath, '_blank');
-  }
-
-  void _playVideo(String assetPath) {
-    _openAsset(assetPath);
+  void _openPdfAsset(String assetPath) async {
+    try {
+      final bytes = await rootBundle.load(assetPath);
+      final blob = html.Blob([bytes.buffer.asUint8List()], 'application/pdf');
+      final url = html.Url.createObjectUrlFromBlob(blob);
+      html.window.open(url, '_blank');
+      Future.delayed(const Duration(seconds: 5), () {
+        html.Url.revokeObjectUrl(url);
+      });
+    } catch (e) {
+      print('Error opening PDF: $e');
+    }
   }
 
   @override
@@ -65,12 +69,7 @@ class Projects extends StatelessWidget {
         _buildProjectCard(
           'Clothify',
           'A full-featured Virtual try-on application with 3d dresses and AI Assistant',
-          () => Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const ClothifyProject(),
-            ),
-          ),
+          () => _openPdfAsset('assets/clothify_project.pdf'),
           Icons.checkroom,
           cardWidth,
         ),
