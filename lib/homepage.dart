@@ -81,15 +81,20 @@ class HomePage extends StatelessWidget {
                 repeatForever: true,
                 animatedTexts: [
                   TyperAnimatedText('Flutter Developer'),
-                  TyperAnimatedText('Cross-Platform App Specialist'),
-                  TyperAnimatedText('UI/UX Focused Builder'),
+                  TyperAnimatedText('App Builder'),
+                  TyperAnimatedText('UI/UX Designer'),
+                  TyperAnimatedText('Cybersecurity'),
+                  TyperAnimatedText('AI Explorer'),
+                  TyperAnimatedText('Backend Builder'),
+                  TyperAnimatedText('Python Expert'),
+                  TyperAnimatedText('Problem Solver'),
                 ],
               ),
             ),
             const SizedBox(height: 18),
             Text(
-              'I design and build elegant digital products that feel fast, intuitive, and reliable. '
-              'From idea validation to deployment, I focus on creating polished user experiences that deliver measurable value.',
+              'Transforming ideas into scalable applications with Flutter, Python, and modern technologies. '
+              'Building fast, secure, and user-friendly digital experiences.',
               style: GoogleFonts.poppins(
                 fontSize: 15,
                 color: Colors.grey[350],
@@ -98,43 +103,46 @@ class HomePage extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
-            _buildSectionTitle('Core Skills'),
+            _buildSectionTitle('Tools & Technologies'),
             const SizedBox(height: 10),
             Wrap(
               alignment: WrapAlignment.center,
               spacing: 8,
               runSpacing: 8,
               children: const [
-                _SkillChip(label: 'Flutter'),
+                _SkillChip(label: 'Python'),
                 _SkillChip(label: 'Dart'),
+                _SkillChip(label: 'Flutter'),
                 _SkillChip(label: 'Firebase'),
-                _SkillChip(label: 'REST APIs'),
-                _SkillChip(label: 'Responsive UI'),
+                _SkillChip(label: 'Cloud Firestore'),
+                _SkillChip(label: 'SQLite'),
+                _SkillChip(label: 'VS Code'),
                 _SkillChip(label: 'Git / GitHub'),
+                _SkillChip(label: 'Postman'),
               ],
             ),
             const SizedBox(height: 24),
             _buildSectionTitle('What I Offer'),
             const SizedBox(height: 10),
             _InfoCard(
-              icon: Icons.phone_android_rounded,
-              title: 'Mobile & Web Apps',
+              icon: Icons.code,
+              title: 'Full-Stack Development',
               description:
-                  'End-to-end Flutter applications optimized for performance, scalability, and delightful user journeys.',
+                  'Mobile, web, and backend solutions built with Flutter, Python, APIs, and modern development practices.',
             ),
             const SizedBox(height: 10),
             _InfoCard(
-              icon: Icons.design_services_rounded,
-              title: 'Clean UI Architecture',
+              icon: Icons.design_services,
+              title: 'UI/UX & App Design',
               description:
-                  'Structured components, consistent design systems, and maintainable code for long-term product growth.',
+                  'Clean interfaces, intuitive user experiences, and scalable architectures designed for long-term growth.',
             ),
             const SizedBox(height: 10),
             _InfoCard(
-              icon: Icons.analytics_outlined,
-              title: 'Data-Driven Improvements',
+              icon: Icons.security,
+              title: 'AI & Secure Solutions',
               description:
-                  'Using analytics insights and user behavior to continuously improve retention and engagement.',
+                  'AI-powered features, secure development practices, and performance-focused systems built for real-world applications.',
             ),
             const SizedBox(height: 28),
             _buildSectionTitle('Explore Sections'),
@@ -194,15 +202,20 @@ class HomePage extends StatelessWidget {
                           repeatForever: true,
                           animatedTexts: [
                             TyperAnimatedText('Flutter Developer'),
-                            TyperAnimatedText('Cross-Platform App Specialist'),
-                            TyperAnimatedText('UI/UX Focused Builder'),
+                  TyperAnimatedText('App Builder'),
+                  TyperAnimatedText('UI/UX Designer'),
+                  TyperAnimatedText('Cybersecurity'),
+                  TyperAnimatedText('AI Explorer'),
+                  TyperAnimatedText('Backend Builder'),
+                  TyperAnimatedText('Python Expert'),
+                  TyperAnimatedText('Problem Solver'),
                           ],
                         ),
                       ),
                       const SizedBox(height: 18),
                       Text(
-                        'I help businesses and startups transform ideas into production-ready applications. '
-                        'My focus is clean architecture, performance optimization, and interfaces users enjoy every day.',
+                        'I build modern mobile and web applications that turn ideas into real products. '
+                        'Focused on performance, security, and user experiences that people love.',
                         style: GoogleFonts.poppins(
                           fontSize: 17,
                           color: Colors.grey[350],
@@ -230,28 +243,28 @@ class HomePage extends StatelessWidget {
               children: const [
                 Expanded(
                   child: _InfoCard(
-                    icon: Icons.phone_android_rounded,
-                    title: 'Product-Focused Development',
+                    icon: Icons.code,
+                    title: 'Full-Stack Development',
                     description:
-                        'Building stable and scalable apps with thoughtful architecture and high usability standards.',
+                        'Mobile, web, and backend solutions built with Flutter, Python, APIs, and modern development practices.',
                   ),
                 ),
                 SizedBox(width: 14),
                 Expanded(
                   child: _InfoCard(
-                    icon: Icons.speed_rounded,
-                    title: 'Performance & Quality',
+                    icon: Icons.design_services,
+                    title: 'UI/UX & App Design',
                     description:
-                        'Smooth experiences through efficient state management, responsive layouts, and robust testing.',
+                        'Clean interfaces, intuitive user experiences, and scalable architectures designed for long-term growth.',
                   ),
                 ),
                 SizedBox(width: 14),
                 Expanded(
                   child: _InfoCard(
-                    icon: Icons.handshake_outlined,
-                    title: 'Collaborative Delivery',
+                    icon: Icons.security,
+                    title: 'AI & Secure Solutions',
                     description:
-                        'Clear communication, milestone-based progress, and reliable project execution from start to launch.',
+                        'AI-powered features, secure development practices, and performance-focused systems built for real-world applications.',
                   ),
                 ),
               ],
@@ -263,15 +276,15 @@ class HomePage extends StatelessWidget {
               spacing: 10,
               runSpacing: 10,
               children: const [
-                _SkillChip(label: 'Flutter'),
+                _SkillChip(label: 'Python'),
                 _SkillChip(label: 'Dart'),
+                _SkillChip(label: 'Flutter'),
                 _SkillChip(label: 'Firebase'),
                 _SkillChip(label: 'Cloud Firestore'),
-                _SkillChip(label: 'Authentication'),
-                _SkillChip(label: 'REST APIs'),
-                _SkillChip(label: 'Responsive Design'),
+                _SkillChip(label: 'SQLite'),
+                _SkillChip(label: 'VS Code'),
                 _SkillChip(label: 'Git / GitHub'),
-                _SkillChip(label: 'Analytics'),
+                _SkillChip(label: 'Postman'),
               ],
             ),
             const SizedBox(height: 28),

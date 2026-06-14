@@ -50,6 +50,7 @@ class Skills extends StatelessWidget {
         _buildSkillCard('Flutter', FaIcon(FontAwesomeIcons.flutter), cardWidth),
         _buildSkillCard('Dart', FaIcon(FontAwesomeIcons.code), cardWidth),
         _buildSkillCard('Python', FaIcon(FontAwesomeIcons.python), cardWidth),
+        _buildSkillCard('C++', FaIcon(FontAwesomeIcons.laptopCode), cardWidth),
         _buildSkillCard('UI/UX Design', FaIcon(FontAwesomeIcons.paintbrush), cardWidth),
         _buildSkillCard('Firebase', FaIcon(FontAwesomeIcons.fire), cardWidth),
         _buildSkillCard('API Integration', FaIcon(FontAwesomeIcons.plug), cardWidth),
