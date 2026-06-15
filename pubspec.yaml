@@ -32,6 +32,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/profile.png
+    - assets/profile.webp
     - assets/Raja_Taimoor_Resume.pdf
     - assets/clothify_project.pdf

@@ -12,9 +12,17 @@ class Resume extends StatelessWidget {
   Future<void> _downloadResume() async {
     try {
       final bytes = await rootBundle.load('assets/Raja_Taimoor_Resume.pdf');
-      final blob = html.Blob([bytes.buffer.asUint8List()]);
+      final blob = html.Blob([bytes.buffer.asUint8List()], 'application/pdf');
       final url = html.Url.createObjectUrlFromBlob(blob);
-      html.Url.revokeObjectUrl(url);
+      final anchor = html.AnchorElement(href: url)
+        ..download = 'Raja_Taimoor_Resume.pdf'
+        ..style.display = 'none';
+      html.document.body?.append(anchor);
+      anchor.click();
+      anchor.remove();
+      Future.delayed(const Duration(seconds: 5), () {
+        html.Url.revokeObjectUrl(url);
+      });
     } catch (e) {}
   }
 

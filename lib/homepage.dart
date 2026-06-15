@@ -396,7 +396,7 @@ class HomePage extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               image: const DecorationImage(
-                image: AssetImage('assets/profile.png'),
+                image: AssetImage('assets/profile.webp'),
                 fit: BoxFit.cover,
               ),
               border: Border.all(color: Colors.white.withOpacity(0.78), width: 1.6),
