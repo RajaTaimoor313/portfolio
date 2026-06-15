@@ -98,6 +98,13 @@ class Projects extends StatelessWidget {
           Icons.enhanced_encryption,
           cardWidth,
         ),
+        _buildProjectCard(
+          'Secure Vault',
+          'Securely stores passwords using AES encryption and protected vault access.',
+          () => (),
+          Icons.security,
+          cardWidth,
+        ),
       ],
     );
   }
