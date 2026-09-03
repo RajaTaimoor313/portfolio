@@ -51,6 +51,16 @@ class Education extends StatelessWidget {
         ),
         const SizedBox(height: 30),
         _buildEducationCard(
+          'Masters in Privacy, Information and Cybersecurity',
+          'Högskolan i Skövde',
+          '2026 - 2028',
+          'CGPA:  Inprogress...',
+          'Relevant Coursework: \nCybersecurity Operations, Practical cryptology, Information Security Management, Cybersecurity for IoTs & Critical Infrastructures, Information Security Management, Digital forensics for incident response',
+          cardWidth,
+          cardPadding,
+        ),
+        const SizedBox(height: 30),
+        _buildEducationCard(
           'BS in Information Technology',
           'University of Gujrat',
           '2021 - 2025',
